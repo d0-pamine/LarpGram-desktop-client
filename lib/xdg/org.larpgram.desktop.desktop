@@ -1,0 +1,23 @@
+[Desktop Entry]
+Name=LarpGram
+Comment=Open messenger for your own server, a public one or Telegram
+Comment[uk]=Відкритий месенджер для власного сервера, публічного чи Telegram
+TryExec=LarpGram
+Exec=LarpGram -- %U
+Icon=org.larpgram.desktop
+Terminal=false
+StartupWMClass=org.larpgram.desktop
+Type=Application
+Categories=Chat;Network;InstantMessaging;Qt;
+MimeType=x-scheme-handler/tg;x-scheme-handler/oprag;x-scheme-handler/tonsite;x-scheme-handler/ton;
+Keywords=tg;telegram;chat;im;messaging;messenger;sms;tdesktop;larpgram;selfhosted;
+Actions=quit;
+DBusActivatable=true
+SingleMainWindow=true
+X-GNOME-UsesNotifications=true
+X-GNOME-SingleWindow=true
+
+[Desktop Action quit]
+Exec=LarpGram -quit
+Name=Quit LarpGram
+Icon=application-exit

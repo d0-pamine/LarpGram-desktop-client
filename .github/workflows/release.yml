@@ -1,0 +1,281 @@
+name: Build and release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag
+        required: true
+        default: v0.1.5
+      macos:
+        description: Build the universal macOS package using the configured Telegram API credentials
+        type: boolean
+        default: false
+      linux_run:
+        description: Optional previous Linux run to reuse without source changes
+        required: false
+        default: ''
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+jobs:
+  linux:
+    if: inputs.linux_run == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LARPGRAM_BUILD: '0.1.0'
+      LARPGRAM_BUILD_MONITOR: '0'
+      LARPGRAM_BUILD_JOBS: '2'
+      DOCKER_BUILD_RECORD_UPLOAD: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Validate version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "LARPGRAM_BUILD=${VERSION#v}" >> "$GITHUB_ENV"
+      - name: Prepare runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+          sudo apt-get update
+          sudo apt-get install -y python3-jinja2 rpm
+      - uses: docker/setup-buildx-action@v3
+        with:
+          buildkitd-config-inline: |
+            [worker.oci]
+              max-parallelism = 1
+      - name: Generate portable build environment
+        working-directory: Telegram/build/docker/centos_env
+        run: JOBS="$LARPGRAM_BUILD_JOBS" LTO= DEBUG= python3 gen_dockerfile.py > "$RUNNER_TEMP/larpgram.Dockerfile"
+      - name: Check and cache Rust dependencies
+        uses: docker/build-push-action@v6
+        with:
+          context: Telegram/build/docker/centos_env
+          file: ${{ runner.temp }}/larpgram.Dockerfile
+          target: tdesktop_rust
+          cache-from: type=gha,scope=larpgram-linux-rust
+          cache-to: type=gha,scope=larpgram-linux-rust,mode=max,ignore-error=true
+      - name: Build and cache portable dependencies
+        uses: docker/build-push-action@v6
+        with:
+          context: Telegram/build/docker/centos_env
+          file: ${{ runner.temp }}/larpgram.Dockerfile
+          load: true
+          tags: tdesktop:centos_env
+          cache-from: |
+            type=gha,scope=larpgram-linux-rust
+            type=gha,scope=larpgram-linux-deps
+          cache-to: type=gha,scope=larpgram-linux-deps,mode=max,ignore-error=true
+      - name: Build portable Linux client
+        run: bash scripts/build-linux.sh --docker --release --no-monitor
+      - name: Package Linux client
+        run: |
+          mkdir release
+          cp out-docker/Release/LarpGram release/LarpGram
+          bash package-deb-linux.sh release/LarpGram
+          cp larpgram-desktop_*_amd64.deb release/LarpGram.deb
+          bash package-rpm-linux.sh release/LarpGram
+          cp larpgram-desktop-*.x86_64.rpm release/LarpGram.rpm
+          tar -czf release/LarpGram-linux-x64.tar.gz -C release LarpGram -C "$GITHUB_WORKSPACE" install-linux.sh LICENSE
+          file release/LarpGram
+          test -s release/LarpGram.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: release/*
+          if-no-files-found: error
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 480
+    env:
+      LARPGRAM_BUILD: '0.1.0'
+      LARPGRAM_BUILD_MONITOR: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          path: TBuild/tdesktop
+      - name: Use a short physical build root
+        shell: pwsh
+        run: |
+          $buildRoot = 'D:\larpgram'
+          if (Test-Path -LiteralPath $buildRoot) { throw 'Build root already exists' }
+          New-Item -ItemType Directory -Path $buildRoot | Out-Null
+          robocopy "$env:GITHUB_WORKSPACE/TBuild" $buildRoot /E /COPY:DAT /R:2 /W:1 /NFL /NDL /NJH /NJS
+          if ($LASTEXITCODE -ge 8) { throw 'Failed to prepare short build root' }
+          $global:LASTEXITCODE = 0
+          $qtObject = Join-Path $buildRoot 'Libraries/win64/qt_6.11.2/qtbase/src/platformsupport/devicediscovery/CMakeFiles/DeviceDiscoverySupportPrivate.dir/RelWithDebInfo/8313b4b9d8d1f720d92601717c5b61b0/mocs_compilation_RelWithDebInfo.cpp.obj'
+          if ($qtObject.Length -ge 250) { throw "Qt object path is too long: $($qtObject.Length)" }
+          Write-Host "Qt object path length: $($qtObject.Length)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate version
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "LARPGRAM_BUILD=${VERSION#v}" >> "$GITHUB_ENV"
+      - name: Install pinned Visual Studio toolchain
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'vs_buildtools.exe'
+          Invoke-WebRequest https://aka.ms/vs/18/stable/vs_buildtools.exe -OutFile $installer
+          $install = Start-Process $installer -WindowStyle Hidden -Wait -PassThru -ArgumentList '--quiet','--wait','--norestart','--nocache','--add','Microsoft.VisualStudio.Workload.VCTools','--add','Microsoft.VisualStudio.Component.VC.14.44.17.14.x86.x64','--add','Microsoft.VisualStudio.Component.VC.14.44.17.14.ATL','--includeRecommended'
+          if ($install.ExitCode -notin 0,3010) { throw "Visual Studio installation failed: $($install.ExitCode)" }
+      - uses: Eden-CI/msvc-dev-cmd@master
+        with:
+          arch: x64
+          sdk: 10.0.26100.0
+          toolset: '14.44'
+      - name: Set dependency search path
+        shell: pwsh
+        run: |
+          $pc = 'D:/larpgram/Libraries/win64/local/lib/pkgconfig'
+          $posix = '/' + $pc.Substring(0, 1).ToLower() + $pc.Substring(2).Replace('\', '/')
+          "PKG_CONFIG_PATH=$posix" >> $env:GITHUB_ENV
+      - uses: actions/cache/restore@v4
+        id: dependencies
+        with:
+          path: |
+            D:/larpgram/Libraries
+            D:/larpgram/ThirdParty
+          key: desktop-short-v2-${{ runner.os }}-${{ hashFiles('TBuild/tdesktop/Telegram/build/prepare/**') }}-${{ github.run_id }}
+          restore-keys: |
+            desktop-short-v2-${{ runner.os }}-${{ hashFiles('TBuild/tdesktop/Telegram/build/prepare/**') }}-
+            desktop-short-v2-${{ runner.os }}-
+      - name: Prepare dependencies
+        shell: cmd
+        working-directory: D:/larpgram/tdesktop
+        run: |
+          call Telegram\build\prepare\win.bat silent
+      - uses: actions/cache/save@v4
+        if: always() && steps.dependencies.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: |
+            D:/larpgram/Libraries
+            D:/larpgram/ThirdParty
+          key: ${{ steps.dependencies.outputs.cache-primary-key }}
+      - name: Configure and build
+        shell: cmd
+        working-directory: D:/larpgram/tdesktop/Telegram
+        run: |
+          python -m pip install --quiet "cmake==3.31.6"
+          where cmake
+          where ninja
+          call configure.bat "-GNinja Multi-Config" -D TDESKTOP_API_TEST=ON -D DESKTOP_APP_SPECIAL_TARGET=win64 -D DESKTOP_APP_DISABLE_AUTOUPDATE=OFF -D DESKTOP_APP_ENABLE_LTO=OFF -D LARPGRAM_BUILD=%LARPGRAM_BUILD% "-DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT="
+          if errorlevel 1 exit /b 1
+          cmake --build ..\out --config Release --target Telegram --parallel 2
+      - name: Package Windows client
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory release | Out-Null
+          Copy-Item D:/larpgram/tdesktop/out/Release/LarpGram.exe release/LarpGram.exe
+          if ((Get-Item release/LarpGram.exe).Length -lt 1000000) { throw 'Invalid executable' }
+          $expected = "$env:LARPGRAM_BUILD.0"
+          $version = (Get-Item release/LarpGram.exe).VersionInfo
+          if ($version.FileVersion -ne $expected -or $version.ProductVersion -ne $expected) {
+            throw "Unexpected Windows resource version $($version.FileVersion) / $($version.ProductVersion)"
+          }
+      - name: Package per-user Windows installer
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          D:/larpgram/tdesktop/scripts/build-windows-installer.ps1 -Exe release/LarpGram.exe -Release $env:LARPGRAM_BUILD -OutDir release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: release/*
+          if-no-files-found: error
+  linux-reuse:
+    if: inputs.linux_run != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify source and wait for Linux build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PREVIOUS_RUN: ${{ inputs.linux_run }}
+        run: |
+          [[ "$PREVIOUS_RUN" =~ ^[0-9]+$ ]]
+          previous_sha=$(gh api "repos/$GH_REPO/actions/runs/$PREVIOUS_RUN" --jq .head_sha)
+          git diff --exit-code "$previous_sha" HEAD -- . ':!.github/workflows/release.yml' ':!Telegram/CMakeLists.txt'
+          git show "$previous_sha:Telegram/CMakeLists.txt" > "$RUNNER_TEMP/previous-cmake"
+          git show "HEAD:Telegram/CMakeLists.txt" | sed '/^        dnsapi$/d' > "$RUNNER_TEMP/current-cmake"
+          cmp "$RUNNER_TEMP/previous-cmake" "$RUNNER_TEMP/current-cmake"
+          for attempt in {1..1080}; do
+            result=$(gh api "repos/$GH_REPO/actions/runs/$PREVIOUS_RUN/jobs" --jq '.jobs[] | select(.name == "linux") | .conclusion')
+            if [ "$result" = success ]; then break; fi
+            if [ -n "$result" ]; then echo "Linux build ended: $result"; exit 1; fi
+            sleep 20
+          done
+          gh run download "$PREVIOUS_RUN" --name linux --dir release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-reused
+          path: release/*
+          if-no-files-found: error
+  macos:
+    if: inputs.macos
+    runs-on: macos-15
+    timeout-minutes: 360
+    env:
+      LARPGRAM_BUILD_MONITOR: '0'
+      LARPGRAM_BUILD_JOBS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build universal macOS client
+        env:
+          VERSION: ${{ inputs.version }}
+          TDESKTOP_API_ID: ${{ secrets.TDESKTOP_API_ID }}
+          TDESKTOP_API_HASH: ${{ secrets.TDESKTOP_API_HASH }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          export LARPGRAM_BUILD="${VERSION#v}"
+          bash scripts/build-mac.sh --release --no-monitor
+          mkdir release
+          cp out/package/LarpGram-macos.dmg out/package/LarpGram-macos.zip release/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: release/*
+          if-no-files-found: error
+  publish:
+    needs: [linux, windows, linux-reuse, macos]
+    if: always() && needs.windows.result == 'success' && (needs.linux.result == 'success' || needs['linux-reuse'].result == 'success') && (!inputs.macos || needs.macos.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          cd release
+          sha256sum * > SHA256SUMS
+          gh release create "$VERSION" ./* --target "$COMMIT" --title "LarpGram $VERSION" --notes 'Show collectible gift valuations and restore emoji status in chat and profile headers.'

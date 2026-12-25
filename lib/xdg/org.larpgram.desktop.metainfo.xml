@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component type="desktop">
+    <id>@branding_bundle_identifier@</id>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>GPL-3.0</project_license>
+    <name>@branding_short_app_name@</name>
+    <summary>Your messenger. Your server. Your rules.</summary>
+    <summary xml:lang="uk">Ваш месенджер. Ваш сервер. Ваші правила.</summary>
+    <description>
+        <p>LarpGram is an open-source messenger that speaks the Telegram protocol (MTProto).</p>
+        <p>YOUR SERVER: run your own server, join a public one, or sign in with your Telegram account, several accounts side by side.</p>
+        <p>OPEN: the apps and the server are free and open source on GitHub.</p>
+        <p>PRIVATE: your chats are stored on the server you choose, your own or one you trust.</p>
+        <p>FAMILIAR: chats, groups, channels, bots, calls, stickers and GIFs work the way you’re used to.</p>
+    </description>
+    <categories>
+        <category>Network</category>
+        <category>InstantMessaging</category>
+    </categories>
+    <developer id="org.larpgram"><name>@branding_company_name@</name></developer>
+    <url type="homepage">https://operagram.nightwolf.shop/</url>
+    <url type="faq">https://github.com/d0-pamine/LarpGram-desktop-client/issues</url>
+    <url type="bugtracker">https://github.com/d0-pamine/LarpGram-desktop-client/issues</url>
+    <url type="vcs-browser">https://github.com/d0-pamine/LarpGram-desktop-client</url>
+    <branding>
+        <color type="primary" scheme_preference="light">#edf0f2</color>
+        <color type="primary" scheme_preference="dark">#2d363f</color>
+    </branding>
+    <screenshots>
+      <screenshot type="default">
+        <image>https://operagram.nightwolf.shop/screenshots/desktop_chat.webp</image>
+        <caption>Chats on your own server</caption>
+      </screenshot>
+      <screenshot>
+        <image>https://operagram.nightwolf.shop/screenshots/desktop_servers.webp</image>
+        <caption>Choose a server or add your own</caption>
+      </screenshot>
+      <screenshot>
+        <image>https://operagram.nightwolf.shop/screenshots/desktop_call.webp</image>
+        <caption>Voice and video calls</caption>
+      </screenshot>
+    </screenshots>
+    <keywords>
+        <keyword>tg</keyword>
+        <keyword>telegram</keyword>
+        <keyword>tdesktop</keyword>
+        <keyword>larpgram</keyword>
+        <keyword>selfhosted</keyword>
+        <keyword>messaging</keyword>
+        <keyword>messenger</keyword>
+        <keyword>chat</keyword>
+        <keyword>sms</keyword>
+        <keyword>im</keyword>
+    </keywords>
+    <requires>
+        <!-- windowMinHeight from Telegram/SourceFiles/window/window.style -->
+        <display_length compare="ge">480</display_length>
+        <internet>always</internet>
+        <!-- on-screen keyboards are too big for current minimal display height -->
+        <control>keyboard</control>
+    </requires>
+    <supports>
+        <control>pointing</control>
+        <control>touch</control>
+    </supports>
+    <content_rating type="oars-1.1">
+        <content_attribute id="violence-cartoon">none</content_attribute>
+        <content_attribute id="violence-fantasy">none</content_attribute>
+        <content_attribute id="violence-realistic">none</content_attribute>
+        <content_attribute id="violence-bloodshed">none</content_attribute>
+        <content_attribute id="violence-sexual">none</content_attribute>
+        <content_attribute id="violence-desecration">none</content_attribute>
+        <content_attribute id="violence-slavery">none</content_attribute>
+        <content_attribute id="violence-worship">none</content_attribute>
+        <content_attribute id="drugs-alcohol">none</content_attribute>
+        <content_attribute id="drugs-narcotics">none</content_attribute>
+        <content_attribute id="drugs-tobacco">none</content_attribute>
+        <content_attribute id="sex-nudity">none</content_attribute>
+        <content_attribute id="sex-themes">none</content_attribute>
+        <content_attribute id="sex-homosexuality">none</content_attribute>
+        <content_attribute id="sex-prostitution">none</content_attribute>
+        <content_attribute id="sex-adultery">none</content_attribute>
+        <content_attribute id="sex-appearance">none</content_attribute>
+        <content_attribute id="language-profanity">none</content_attribute>
+        <content_attribute id="language-humor">none</content_attribute>
+        <content_attribute id="language-discrimination">none</content_attribute>
+        <content_attribute id="social-chat">intense</content_attribute>
+        <content_attribute id="social-info">none</content_attribute>
+        <content_attribute id="social-audio">intense</content_attribute>
+        <content_attribute id="social-location">none</content_attribute>
+        <content_attribute id="social-contacts">intense</content_attribute>
+        <content_attribute id="money-purchasing">intense</content_attribute>
+        <content_attribute id="money-gambling">none</content_attribute>
+        <content_attribute id="money-advertising">moderate</content_attribute>
+    </content_rating>
+    <launchable type="desktop-id">org.larpgram.desktop.desktop</launchable>
+    <provides>
+        <binary>LarpGram</binary>
+        <dbus type="session">org.larpgram.desktop</dbus>
+        <mediatype>x-scheme-handler/tg</mediatype>
+        <mediatype>x-scheme-handler/oprag</mediatype>
+        <mediatype>x-scheme-handler/tonsite</mediatype>
+        <mediatype>x-scheme-handler/ton</mediatype>
+    </provides>
+</component>
