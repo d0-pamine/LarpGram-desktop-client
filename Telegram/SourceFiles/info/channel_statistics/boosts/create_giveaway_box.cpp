@@ -22,6 +22,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "info/info_controller.h"
 #include "info/info_memento.h"
 #include "lang/lang_keys.h"
+#include "larpgram/larpgram_product_names.h"
 #include "main/main_session.h"
 #include "payments/payments_checkout_process.h" // Payments::CheckoutProcess
 #include "payments/payments_form.h" // Payments::InvoicePremiumGiftCode
@@ -393,6 +394,8 @@ void CreateGiveawayBox(
 			object_ptr<Giveaway::GiveawayTypeRow>(
 				box,
 				GiveawayType::Random,
+				st::colorIndexGreen,
+				LarpGram::PremiumNameValue(&peer->session()),
 				state->toAwardAmountChanged.events_starting_with(
 					rpl::empty_value()
 				) | rpl::map([=] {
@@ -405,7 +408,7 @@ void CreateGiveawayBox(
 							lt_count,
 							rpl::single(selected.size()) | tr::to_count());
 				}) | rpl::flatten_latest(),
-				group));
+				QImage()));
 		row->addRadio(typeGroup);
 		row->setClickedCallback([=] {
 			auto initBox = [=](not_null<PeerListBox*> peersBox) {
@@ -507,7 +510,7 @@ void CreateGiveawayBox(
 				box,
 				GiveawayType::Credits,
 				st::colorIndexOrange,
-				tr::lng_credits_summary_title(),
+				LarpGram::StarsNameValue(&peer->session()),
 				tr::lng_giveaway_create_subtitle(),
 				QImage()));
 		row->addRadio(typeGroup);

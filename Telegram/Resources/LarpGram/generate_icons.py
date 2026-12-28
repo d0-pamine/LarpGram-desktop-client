@@ -21,7 +21,8 @@ def create_ico(input_path, output_path):
     """Create ICO file with multiple sizes from PNG"""
     try:
         img = Image.open(input_path)
-        sizes = [(256, 256), (128, 128), (96, 96), (64, 64), (48, 48), (32, 32), (16, 16)]
+        sizes = [(256, 256), (128, 128), (96, 96), (64, 64), (48, 48),
+                 (40, 40), (32, 32), (24, 24), (20, 20), (16, 16)]
         
         ico_images = []
         for size in sizes:
@@ -107,11 +108,12 @@ def main():
         resize_png(logo_1024, art_dir / f'icon{size1x}.png', (size1x, size1y))
         resize_png(logo_1024, art_dir / f'icon{size1x}@2x.png', (size2x, size2y))
 
-    print("\nGenerating ICO file...")
+    print("\nGenerating ICO files...")
     create_ico(logo_1024, art_dir / 'icon256.ico')
 
     logo_debug_1024 = icons_dir / 'logo_debug_1024.png'
     if logo_debug_1024.exists():
+        create_ico(logo_debug_1024, art_dir / 'icon256_debug.ico')
         print("\nGenerating Linux debug icons...")
         for size1x, size1y, size2x, size2y in linux_sizes:
             resize_png(logo_debug_1024, art_dir / f'icon{size1x}_debug.png', (size1x, size1y))
@@ -124,8 +126,8 @@ def main():
     
     gray_color = '#9e9e9e'
     create_svg_variant(tray_svg, icons_dir / 'tray_monochrome.svg', fill_color=gray_color)
-    create_svg_variant(tray_svg, icons_dir / 'tray_monochrome_attention.svg', fill_color='#fc8c03')
-    create_svg_variant(tray_svg, icons_dir / 'tray_monochrome_mute.svg', fill_color=gray_color, opacity=0.5)
+    create_svg_variant(tray_svg, icons_dir / 'tray_monochrome_attention.svg', fill_color=gray_color)
+    create_svg_variant(tray_svg, icons_dir / 'tray_monochrome_mute.svg', fill_color=gray_color)
     
     print("\nAll icons generated successfully!")
     return 0

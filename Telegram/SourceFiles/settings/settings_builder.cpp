@@ -11,6 +11,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "apiwrap.h"
 #include "boxes/edit_privacy_box.h"
 #include "lang/lang_keys.h"
+#include "larpgram/larpgram_product_names.h"
 #include "main/main_session.h"
 #include "settings/sections/settings_privacy_security.h"
 #include "settings/settings_common.h"
@@ -135,7 +136,7 @@ PreviewRow BuildHelper::buildPreview(
 		container,
 		controller,
 		controlId,
-		title(),
+		LarpGram::RewriteProductNames(&controller->session(), title()),
 		std::move(showOther),
 		[=](SectionBuilder &builder) { _method(builder); });
 }
@@ -247,7 +248,9 @@ std::vector<SearchEntry> SearchRegistry::collectAll(
 	for (const auto &[sectionId, meta] : _sections) {
 		if (meta->parentId) {
 			result.push_back({
-				.title = (*meta->title)(tr::now),
+				.title = LarpGram::RewriteProductNames(
+					session,
+					(*meta->title)(tr::now)),
 				.section = sectionId,
 				.icon = { meta->icon },
 			});

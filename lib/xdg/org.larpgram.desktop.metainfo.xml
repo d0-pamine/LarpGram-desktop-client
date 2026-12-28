@@ -18,7 +18,7 @@
         <category>InstantMessaging</category>
     </categories>
     <developer id="org.larpgram"><name>@branding_company_name@</name></developer>
-    <url type="homepage">https://operagram.nightwolf.shop/</url>
+    <url type="homepage">http://217.18.90.81:2401/</url>
     <url type="faq">https://github.com/d0-pamine/LarpGram-desktop-client/issues</url>
     <url type="bugtracker">https://github.com/d0-pamine/LarpGram-desktop-client/issues</url>
     <url type="vcs-browser">https://github.com/d0-pamine/LarpGram-desktop-client</url>
@@ -28,15 +28,15 @@
     </branding>
     <screenshots>
       <screenshot type="default">
-        <image>https://operagram.nightwolf.shop/screenshots/desktop_chat.webp</image>
+        <image>http://217.18.90.81:2401/screenshots/desktop_chat.webp</image>
         <caption>Chats on your own server</caption>
       </screenshot>
       <screenshot>
-        <image>https://operagram.nightwolf.shop/screenshots/desktop_servers.webp</image>
+        <image>http://217.18.90.81:2401/screenshots/desktop_servers.webp</image>
         <caption>Choose a server or add your own</caption>
       </screenshot>
       <screenshot>
-        <image>https://operagram.nightwolf.shop/screenshots/desktop_call.webp</image>
+        <image>http://217.18.90.81:2401/screenshots/desktop_call.webp</image>
         <caption>Voice and video calls</caption>
       </screenshot>
     </screenshots>

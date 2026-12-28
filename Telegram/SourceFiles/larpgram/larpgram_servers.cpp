@@ -35,7 +35,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtCore/QJsonObject>
 #include <QtCore/QUuid>
 #include <QtNetwork/QTcpSocket>
-#include <QtNetwork/QSslSocket>
 
 namespace LarpGram {
 namespace {
@@ -49,18 +48,18 @@ const auto kServerLogosDir = u"larpgram_server_logos"_q;
 const auto kBuiltinIdentityFile = u"larpgram_builtin_identity.json"_q;
 constexpr auto kCheckTimeoutMs = 3000;
 constexpr auto kConnectTimeoutMs = 30000;
-const auto kOfficialDefaultHost = u"operagram.nightwolf.shop"_q;
+const auto kOfficialDefaultHost = u"217.18.90.81"_q;
 constexpr auto kOfficialDefaultPort = 2398;
 
 // Default RSA public key for the built-in self-hosted LarpGram server.
 const auto kOfficialRsaPublicKey = u"-----BEGIN RSA PUBLIC KEY-----\n\
-MIIBCgKCAQEAzwT0YhI4kDlRC1FAzV6wOM5/JTQeBS8tmaV948FqfESi9zJygRI8\n\
-4Gky/oCx72GFG63ffNz7BP04bmoLxNQ1Q1PGTAoJEj6T/dUZ3sg7yNmQoHv4OQgX\n\
-x7IOIWpqRKa9QLUi5PT+1VAygAyL1ROJBMlVilekBdor5OHBUmkHtA0cqBGF5Rcw\n\
-tEYoPwq61hNy7pfTH+8O2IpDqjN06SHpCDRU4J/oXDY+8lxMtRsikw+OXFiWj+mc\n\
-HCh3xeR2oNq6XV77peyIVbPM8ItThBEvCsc1uBImStOf5NeuJEGGMqMWDk+dlPd4\n\
-8F57ysyOoM2vf+9kBIE0iIyGDVCNxWIk4QIDAQAB\n\
------END RSA PUBLIC KEY-----"_q;
+MIIBCgKCAQEAwmC5geTCUr65rwpUcqOzSkBai/J3NzxAyOHUpONDehEz+x06Y0w+\n\
+SVlqwQoJYvTooOe6BGjEqZALSCJGxI+LGg8NdMJL87MenK+MxKJFGpa/J2UiVK+S\n\
+TGufDUJw/AB9tFbPPZDA3Sto2FK9E1l+Cl44dnyEgFJa/a9kVt10EVuf1B3qp6Y2\n\
+NbBv3wZeyB7f6R1RqMpkj00s1gjonXhOLF8tVHiHNWFMnuddJhTNa7gi0PGjB8OK\n\
+GlxRm37Npw2t+aUTHD5Po+jV3wEC/M7bQK3Ot3iLYdYX9tt7OYdn5TKcfzSJsuDD\n\
+vTqgCnhWtiFa6jAbUoqnc2HBlPwqATSecwIDAQAB\n\
+-----END RSA PUBLIC KEY-----\n"_q;
 
 [[nodiscard]] QString ServersFilePath() {
 	return cWorkingDir() + u"tdata/"_q + kServersFile;
@@ -581,7 +580,7 @@ Server OfficialServer() {
 	result.port = kOfficialDefaultPort;
 	result.rsaPublicKey = kOfficialRsaPublicKey;
 	result.multiDc = false;
-	result.mainDcId = 1;
+	result.mainDcId = 2;
 	return result;
 }
 
@@ -915,9 +914,9 @@ void CheckServerOnline(
 		const QString &host,
 		int port,
 		const QByteArray &path) {
-	QSslSocket socket;
-	socket.connectToHostEncrypted(host, 443);
-	if (!socket.waitForEncrypted(kCheckTimeoutMs)) {
+	QTcpSocket socket;
+	socket.connectToHost(host, port);
+	if (!socket.waitForConnected(kCheckTimeoutMs)) {
 		return std::nullopt;
 	}
 	const auto request = "GET " + path + " HTTP/1.0\r\n"

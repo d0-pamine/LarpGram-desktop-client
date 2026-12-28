@@ -169,7 +169,7 @@ Version:        $VERSION
 Release:        1
 Summary:        Open messenger for your own server, a public one or Telegram
 License:        GPL-3.0-only WITH OpenSSL-exception
-URL:            https://operagram.nightwolf.shop/
+URL:            http://217.18.90.81:2401/
 ExclusiveArch:  x86_64
 # Owns the hicolor directories the icons go into.
 Requires:       hicolor-icon-theme

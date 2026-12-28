@@ -12,6 +12,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/application.h"
 #include "core/click_handler_types.h"
 #include "lang/lang_keys.h"
+#include "larpgram/larpgram_product_names.h"
 #include "main/main_session.h"
 #include "settings/settings_builder.h"
 #include "settings/settings_common.h"
@@ -254,7 +255,13 @@ void Search::buildIndex() {
 	_entryIdToIndex.clear();
 
 	const auto &registry = Builder::SearchRegistry::Instance();
-	const auto rawEntries = registry.collectAll(&controller()->session());
+	const auto session = &controller()->session();
+	auto rawEntries = registry.collectAll(session);
+	for (auto &entry : rawEntries) {
+		entry.title = LarpGram::RewriteProductNames(
+			session,
+			std::move(entry.title));
+	}
 
 	_entries.reserve(rawEntries.size());
 	for (const auto &entry : rawEntries) {
@@ -597,9 +604,9 @@ void Search::rebuildResults(const QString &query) {
 				addButton(button);
 			} else {
 				const auto parentsOnly = entry.id.isEmpty();
-				const auto subtitle = registry.sectionPath(
-					entry.section,
-					parentsOnly);
+				const auto subtitle = LarpGram::RewriteProductNames(
+					&controller()->session(),
+					registry.sectionPath(entry.section, parentsOnly));
 				addButton(createEntryButton(entryIndex, subtitle));
 			}
 		}
@@ -661,9 +668,9 @@ void Search::rebuildRecentResults() {
 		}
 		const auto &entry = _entries[entryIndex].entry;
 		const auto parentsOnly = entry.id.isEmpty();
-		const auto subtitle = registry.sectionPath(
-			entry.section,
-			parentsOnly);
+		const auto subtitle = LarpGram::RewriteProductNames(
+			&controller()->session(),
+			registry.sectionPath(entry.section, parentsOnly));
 		addButton(createEntryButton(entryIndex, subtitle));
 	}
 }

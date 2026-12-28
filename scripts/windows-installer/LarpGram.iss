@@ -39,7 +39,7 @@
 
 #define MyAppName "LarpGram"
 #define MyAppPublisher "LarpGram"
-#define MyAppURL "https://operagram.nightwolf.shop"
+#define MyAppURL "http://217.18.90.81:2401"
 #define MyAppExeName "LarpGram.exe"
 ; Never change it: Windows ties the installed copy and its uninstall entry to
 ; it. Deliberately not Telegram Desktop's {53F49750-...} (still the app's own

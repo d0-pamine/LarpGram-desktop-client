@@ -989,7 +989,7 @@ void GithubChecker::retryFeed() {
 		return;
 	}
 	_retried = true;
-	requestFeed(QUrl(u"https://operagram.nightwolf.shop/_public/desktop-release"_q));
+	requestFeed(QUrl(u"http://217.18.90.81:2401/_public/desktop-release"_q));
 }
 
 void GithubChecker::gotResponse() {

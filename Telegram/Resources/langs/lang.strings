@@ -9545,8 +9545,8 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "lng_larpgram_server_host_hint" = "Address:port (e.g. 1.2.3.4:2398)";
 "lng_larpgram_server_telegram_name" = "Telegram";
 "lng_larpgram_server_telegram_description" = "Official Telegram cloud. Sign in with your Telegram account.";
-"lng_larpgram_server_official_name" = "LarpGram";
-"lng_larpgram_server_official_description" = "This is a test LarpGram server.";
+"lng_larpgram_server_official_name" = "LarpGram Server";
+"lng_larpgram_server_official_description" = "Private self-hosted LarpGram messaging server";
 "lng_larpgram_server_add_title" = "Add Server";
 "lng_larpgram_server_edit_title" = "Edit Server";
 "lng_larpgram_server_logo" = "Server icon (optional)";

@@ -19,8 +19,9 @@ class Session;
 
 namespace LarpGram {
 
-// LarpGram: "Telegram Premium" / "Telegram Stars" stay on Telegram accounts,
-// other servers get "<server name> Premium" / "<server name> Stars".
+// LarpGram: "Telegram Premium" / "Telegram Stars" stay on Telegram accounts;
+// the official LarpGram server uses "Larpmium" / "LarpGram Stars", and other
+// servers get "<server name> Premium" / "<server name> Stars".
 [[nodiscard]] QString PremiumName(not_null<Main::Session*> session);
 [[nodiscard]] rpl::producer<QString> PremiumNameValue(
 	not_null<Main::Session*> session);
