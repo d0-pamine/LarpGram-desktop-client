@@ -11,7 +11,8 @@ network. Sign in to the **LarpGram Server** or to the official **Telegram**
 network — separate accounts, separate data, one comfortable app. Private by
 design, easy to use, and built to stay yours.
 
-> 🪟🐧 **Available now for Windows and Linux** — grab a build from the
+> 🪟 **Available now for Windows** — Linux and macOS builds are coming soon.
+> Grab a build from the
 > [Releases](https://github.com/d0-pamine/LarpGram-desktop-client/releases)
 > tab. The LarpGram Server is live at `217.18.90.81:2398`, and the website is
 > at [217.18.90.81:2401](http://217.18.90.81:2401).
@@ -20,10 +21,9 @@ design, easy to use, and built to stay yours.
 > occasional bumps on the server, and features that still change. Your
 > feedback decides what comes next.
 
-> 🔒 **Closed source for now — open source after the beta.** The source code
-> stays private while LarpGram is in beta. Once the beta phase is over, we are
-> releasing it here — read it, audit it, build it yourself. Until then, the
-> builds in Releases are the official ones.
+> 🔓 **Open source.** LarpGram for Desktop is open source under the GPL v3
+> with the OpenSSL exception — read it, audit it, and build it yourself right
+> here. The builds in Releases are the official ones.
 
 > 🔗 Built on **MTProto API layer 237**, on top of Telegram Desktop `v7.5.2`.
 
@@ -33,6 +33,7 @@ design, easy to use, and built to stay yours.
 
 Builds live in the
 [Releases](https://github.com/d0-pamine/LarpGram-desktop-client/releases) tab.
+Windows builds are available now; Linux and macOS packages are coming soon.
 Every release ships a `SHA256SUMS` file next to the downloads.
 
 | Platform | File | What it is |
@@ -119,7 +120,7 @@ leaving anything behind — and keep both in the same app.
 - ✨ **LarpGram inside** — on the LarpGram Server, Telegram Premium and Stars become **Larpmium** and **LarpGram Stars**.
 - 🔄 **Self-updating** — new builds install themselves from GitHub Releases, with every download checked by size and SHA-256.
 - 🪟🐧🍎 **Native & cross-platform** — the same fast C++/Qt 6 client on Windows, Linux and macOS.
-- 🔓 **Open source after the beta** — closed during the beta, released for everyone when the beta ends.
+- 🔓 **Open source** — GPL v3 with the OpenSSL exception; the source is right here in this repository.
 
 ## 🌐 How multi-server works
 
@@ -156,14 +157,13 @@ releases. Bug reports in the
 [issue tracker](https://github.com/d0-pamine/LarpGram-desktop-client/issues)
 are the fastest way to get things fixed.
 
-We are **keeping the project closed source for now**. The beta is where we
-move fastest, so the source stays private until it is over. When the beta
-phase ends, the full source code will be released publicly on GitHub — free to
-read, audit, build and improve. Watch this repository to be there when it
-happens.
+LarpGram for Desktop is **open source** under the GPL v3 with the OpenSSL
+exception — read, audit, and build it right here in this repository. LarpGram
+for Android and the LarpGram Server remain closed source during the beta.
 
 ## 📦 Part of the LarpGram project
 
+- 🏠 [LarpGram hub](https://github.com/d0-pamine/LarpGram) — downloads, FAQ and project overview
 - 🖥️ **LarpGram Server** — the self-hosted server behind the network · `217.18.90.81:2398`
 - 🤖 [LarpGram for Android](https://github.com/d0-pamine/LarpGram-android-client) — the mobile client
 - 🌍 [Website](http://217.18.90.81:2401) — the project page
