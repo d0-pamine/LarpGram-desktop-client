@@ -39,7 +39,7 @@
 
 #define MyAppName "LarpGram"
 #define MyAppPublisher "LarpGram"
-#define MyAppURL "http://217.18.90.81:2401"
+#define MyAppURL "https://larpgram.ir"
 #define MyAppExeName "LarpGram.exe"
 ; Never change it: Windows ties the installed copy and its uninstall entry to
 ; it. Deliberately not Telegram Desktop's {53F49750-...} (still the app's own
@@ -54,8 +54,8 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppLabel}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
-AppSupportURL=https://github.com/d0-pamine/LarpGram-desktop-client/issues
-AppUpdatesURL=https://github.com/d0-pamine/LarpGram-desktop-client/releases
+AppSupportURL=https://github.com/d0-pamine/LarpGram/issues
+AppUpdatesURL=https://github.com/d0-pamine/LarpGram/releases
 VersionInfoVersion={#MyAppVersion}.0
 VersionInfoProductName={#MyAppName}
 VersionInfoProductTextVersion={#MyAppLabel}

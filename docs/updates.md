@@ -6,7 +6,7 @@ not used, and must not be: see [Why not upstream's](#why-not-upstreams).
 ## How it works
 
 1. The client reads the release feed — by default
-   `https://api.github.com/repos/d0-pamine/LarpGram-desktop-client/releases/latest`.
+   `https://api.github.com/repos/d0-pamine/LarpGram/releases/latest`.
 2. It parses the tag (`v1.2.3` → `1.2.3`, compared as the code `1002003` = 1 × 1000000 + 2 × 1000 + 3) and compares it with the
    `LARPGRAM_BUILD` it was compiled with.
 3. If the release is newer, it downloads the asset for this platform:

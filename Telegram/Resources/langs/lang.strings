@@ -408,7 +408,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "lng_edit_caption_attach" = "Sorry, you can't attach new media while editing a message.";
 "lng_edit_caption_voice" = "Sorry, you can't edit messages when you have an unsent voice message.";
 
-"lng_intro_about" = "Your messenger. Your server. Your rules.\nOpen source, free and Telegram-compatible.";
+"lng_intro_about" = "Your messenger. Your server. Your rules.\nFree and Telegram-compatible.";
 "lng_start_msgs" = "Start Messaging";
 
 "lng_intro_next" = "Next";
@@ -6223,9 +6223,9 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "lng_upload_show_file" = "Show file";
 
 "lng_about_version" = "version {version}";
-"lng_about_text1" = "Free open-source messenger based on {api_link}\nfor your own server, a public one or Telegram.";
+"lng_about_text1" = "Free messenger based on {api_link}\nfor your own server, a public one or Telegram.";
 "lng_about_text1_api" = "Telegram API";
-"lng_about_text2" = "This software is licensed under {gpl_link} version 3.\nSource code is available on {github_link}.";
+"lng_about_text2" = "This software is licensed under {gpl_link} version 3.\nProject updates are available on {github_link}.";
 "lng_about_text3" = "Visit the {faq_link} for more info.";
 "lng_about_text3_faq" = "LarpGram FAQ";
 "lng_about_done" = "Done";

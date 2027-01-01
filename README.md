@@ -13,17 +13,17 @@ design, easy to use, and built to stay yours.
 
 > 🪟 **Available now for Windows** — Linux and macOS builds are coming soon.
 > Grab a build from the
-> [Releases](https://github.com/d0-pamine/LarpGram-desktop-client/releases)
-> tab. The LarpGram Server is live at `217.18.90.81:2398`, and the website is
-> at [217.18.90.81:2401](http://217.18.90.81:2401).
+> [Releases](https://github.com/d0-pamine/LarpGram/releases)
+> tab. The LarpGram Server is live at `sv.larpgram.ir:2398`, and the website is
+> at [larpgram.ir](https://larpgram.ir).
 
 > 🧪 **Public beta.** LarpGram is in active beta — expect rough edges,
 > occasional bumps on the server, and features that still change. Your
 > feedback decides what comes next.
 
-> 🔓 **Open source.** LarpGram for Desktop is open source under the GPL v3
-> with the OpenSSL exception — read it, audit it, and build it yourself right
-> here. The builds in Releases are the official ones.
+> 🔒 **Closed source.** LarpGram for Desktop is closed source during the beta,
+> alongside the Android app and the LarpGram Server. The builds in Releases
+> are the official ones.
 
 > 🔗 Built on **MTProto API layer 237**, on top of Telegram Desktop `v7.5.2`.
 
@@ -32,7 +32,7 @@ design, easy to use, and built to stay yours.
 ## 📥 Download
 
 Builds live in the
-[Releases](https://github.com/d0-pamine/LarpGram-desktop-client/releases) tab.
+[Releases](https://github.com/d0-pamine/LarpGram/releases) tab.
 Windows builds are available now; Linux and macOS packages are coming soon.
 Every release ships a `SHA256SUMS` file next to the downloads.
 
@@ -85,7 +85,7 @@ shasum -a 256 LarpGram-macos.dmg
 
 ## 🔄 Updates
 
-The client updates itself from this repository's GitHub releases: it compares
+The client updates itself from the official LarpGram GitHub releases: it compares
 the release tag (`v1.2.3` → version `1.2.3`) with the version it was built
 with, downloads the file for your platform, verifies its size and SHA-256, and
 offers the usual **Update LarpGram** button in Advanced settings. A build made
@@ -104,8 +104,9 @@ type, no key to paste, no Docker. Install the app, and on the server-selection
 screen at login pick **LarpGram Server** instead of **Telegram**, then sign in
 or create an account as usual.
 
-- 🖥️ **LarpGram Server:** `217.18.90.81:2398`
-- 🌍 **Website:** [217.18.90.81:2401](http://217.18.90.81:2401)
+- 🖥️ **LarpGram Server:** `sv.larpgram.ir:2398`
+- 🌍 **Website:** [larpgram.ir](https://larpgram.ir)
+- 🌐 **Web client:** [sv.larpgram.ir:2398](http://sv.larpgram.ir:2398/)
 
 That account sits alongside your Telegram one, so you can try LarpGram without
 leaving anything behind — and keep both in the same app.
@@ -120,7 +121,7 @@ leaving anything behind — and keep both in the same app.
 - ✨ **LarpGram inside** — on the LarpGram Server, Telegram Premium and Stars become **Larpmium** and **LarpGram Stars**.
 - 🔄 **Self-updating** — new builds install themselves from GitHub Releases, with every download checked by size and SHA-256.
 - 🪟🐧🍎 **Native & cross-platform** — the same fast C++/Qt 6 client on Windows, Linux and macOS.
-- 🔓 **Open source** — GPL v3 with the OpenSSL exception; the source is right here in this repository.
+- 🔒 **Closed source during beta** — official builds come from the LarpGram project.
 
 ## 🌐 How multi-server works
 
@@ -149,32 +150,31 @@ LarpGram has its own link scheme, and official Telegram links keep working:
 - **`oprag://`** — LarpGram links, opening in the matching LarpGram account
 - **`tg://`** — official Telegram links, for your Telegram accounts
 
-## 🧪 Beta & source code
+## 🧪 Beta & source availability
 
 LarpGram is in **beta**: ready for daily use, but expect rough edges, the
 occasional bump on the LarpGram Server, and features that still change between
-releases. Bug reports in the
-[issue tracker](https://github.com/d0-pamine/LarpGram-desktop-client/issues)
+releases. Bug reports in the LarpGram
+[issue tracker](https://github.com/d0-pamine/LarpGram/issues)
 are the fastest way to get things fixed.
 
-LarpGram for Desktop is **open source** under the GPL v3 with the OpenSSL
-exception — read, audit, and build it right here in this repository. LarpGram
-for Android and the LarpGram Server remain closed source during the beta.
+LarpGram for Desktop, Android, and the LarpGram Server are **closed source**
+during the beta.
 
 ## 📦 Part of the LarpGram project
 
 - 🏠 [LarpGram hub](https://github.com/d0-pamine/LarpGram) — downloads, FAQ and project overview
-- 🖥️ **LarpGram Server** — the self-hosted server behind the network · `217.18.90.81:2398`
+- 🖥️ **LarpGram Server** — the self-hosted server behind the network · `sv.larpgram.ir:2398`
 - 🤖 [LarpGram for Android](https://github.com/d0-pamine/LarpGram-android-client) — the mobile client
-- 🌍 [Website](http://217.18.90.81:2401) — the project page
-- 💻 [Desktop releases](https://github.com/d0-pamine/LarpGram-desktop-client/releases) — every LarpGram Desktop build
+- 🌍 [Website](https://larpgram.ir) — the project page
+- 💻 [Desktop releases](https://github.com/d0-pamine/LarpGram/releases) — every LarpGram Desktop build
 - 🏢 [d0-pamine on GitHub](https://github.com/d0-pamine) — the developer
 
 ## 💬 Community
 
-- 🐞 **Bugs & ideas:** [open an issue](https://github.com/d0-pamine/LarpGram-desktop-client/issues) — attach `log.txt` from your working folder if you can
-- 📢 **New builds:** watch [Releases](https://github.com/d0-pamine/LarpGram-desktop-client/releases)
-- 🌍 **Website:** [217.18.90.81:2401](http://217.18.90.81:2401)
+- 🐞 **Bugs & ideas:** [open an issue](https://github.com/d0-pamine/LarpGram/issues) — attach `log.txt` from your working folder if you can
+- 📢 **New builds:** watch [Releases](https://github.com/d0-pamine/LarpGram/releases)
+- 🌍 **Website:** [larpgram.ir](https://larpgram.ir)
 
 ## 📄 License
 

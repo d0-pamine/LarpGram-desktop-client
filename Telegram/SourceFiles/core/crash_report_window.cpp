@@ -487,7 +487,7 @@ LastCrashedWindow::LastCrashedWindow(
 	connect(&_saveReport, &QPushButton::clicked, [=] { saveReport(); });
 	_getApp.setText(u"GET THE LATEST OFFICIAL VERSION OF TELEGRAM DESKTOP"_q);
 	connect(&_getApp, &QPushButton::clicked, [=] {
-		QDesktopServices::openUrl(u"https://github.com/d0-pamine/LarpGram-desktop-client/releases/latest"_q);
+		QDesktopServices::openUrl(u"https://github.com/d0-pamine/LarpGram/releases/latest"_q);
 	});
 
 	_send.setText(u"SEND CRASH REPORT"_q);

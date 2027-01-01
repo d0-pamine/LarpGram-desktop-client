@@ -15,7 +15,7 @@ constexpr auto AppName = "LarpGram Desktop"_cs;
 constexpr auto ShortAppName = "LarpGram"_cs;
 constexpr auto ApplicationName = "LarpGramDesktop"_cs;
 constexpr auto CompanyName = "LarpGram"_cs;
-constexpr auto DesktopWebsite = "https://github.com/d0-pamine/LarpGram-desktop-client"_cs;
+constexpr auto DesktopWebsite = "https://larpgram.ir"_cs;
 
 #ifdef _DEBUG
 constexpr auto WindowsIconPath = "Resources/LarpGram/art/icon256_debug.ico"_cs;

@@ -50,11 +50,11 @@ rpl::producer<TextWithEntities> Text2() {
 		lt_gpl_link,
 		rpl::single(tr::link(
 			"GNU GPL",
-			"https://github.com/d0-pamine/LarpGram-desktop-client/blob/main/LICENSE")),
+			"https://www.gnu.org/licenses/gpl-3.0.html")),
 		lt_github_link,
 		rpl::single(tr::link(
 			"GitHub",
-			"https://github.com/d0-pamine/LarpGram-desktop-client")),
+			"https://github.com/d0-pamine/LarpGram")),
 		tr::marked);
 }
 
@@ -137,7 +137,7 @@ void AboutBox(not_null<Ui::GenericBox*> box) {
 }
 
 QString telegramFaqLink() {
-	return u"https://github.com/d0-pamine/LarpGram-desktop-client/issues"_q;
+	return u"https://github.com/d0-pamine/LarpGram/issues"_q;
 }
 
 namespace {

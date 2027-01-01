@@ -48,7 +48,7 @@ const auto kServerLogosDir = u"larpgram_server_logos"_q;
 const auto kBuiltinIdentityFile = u"larpgram_builtin_identity.json"_q;
 constexpr auto kCheckTimeoutMs = 3000;
 constexpr auto kConnectTimeoutMs = 30000;
-const auto kOfficialDefaultHost = u"217.18.90.81"_q;
+const auto kOfficialDefaultHost = u"sv.larpgram.ir"_q;
 constexpr auto kOfficialDefaultPort = 2398;
 
 // Default RSA public key for the built-in self-hosted LarpGram server.

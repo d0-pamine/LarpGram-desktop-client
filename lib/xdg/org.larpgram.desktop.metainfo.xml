@@ -7,9 +7,9 @@
     <summary>Your messenger. Your server. Your rules.</summary>
     <summary xml:lang="uk">Ваш месенджер. Ваш сервер. Ваші правила.</summary>
     <description>
-        <p>LarpGram is an open-source messenger that speaks the Telegram protocol (MTProto).</p>
+        <p>LarpGram is a fast, familiar messenger that speaks the Telegram protocol (MTProto).</p>
         <p>YOUR SERVER: run your own server, join a public one, or sign in with your Telegram account, several accounts side by side.</p>
-        <p>OPEN: the apps and the server are free and open source on GitHub.</p>
+        <p>CLOSED SOURCE DURING BETA: the apps and the server are closed source during the public beta.</p>
         <p>PRIVATE: your chats are stored on the server you choose, your own or one you trust.</p>
         <p>FAMILIAR: chats, groups, channels, bots, calls, stickers and GIFs work the way you’re used to.</p>
     </description>
@@ -18,25 +18,24 @@
         <category>InstantMessaging</category>
     </categories>
     <developer id="org.larpgram"><name>@branding_company_name@</name></developer>
-    <url type="homepage">http://217.18.90.81:2401/</url>
-    <url type="faq">https://github.com/d0-pamine/LarpGram-desktop-client/issues</url>
-    <url type="bugtracker">https://github.com/d0-pamine/LarpGram-desktop-client/issues</url>
-    <url type="vcs-browser">https://github.com/d0-pamine/LarpGram-desktop-client</url>
+    <url type="homepage">https://larpgram.ir/</url>
+    <url type="faq">https://github.com/d0-pamine/LarpGram/issues</url>
+    <url type="bugtracker">https://github.com/d0-pamine/LarpGram/issues</url>
     <branding>
         <color type="primary" scheme_preference="light">#edf0f2</color>
         <color type="primary" scheme_preference="dark">#2d363f</color>
     </branding>
     <screenshots>
       <screenshot type="default">
-        <image>http://217.18.90.81:2401/screenshots/desktop_chat.webp</image>
+        <image>https://larpgram.ir/screenshots/desktop_chat.webp</image>
         <caption>Chats on your own server</caption>
       </screenshot>
       <screenshot>
-        <image>http://217.18.90.81:2401/screenshots/desktop_servers.webp</image>
+        <image>https://larpgram.ir/screenshots/desktop_servers.webp</image>
         <caption>Choose a server or add your own</caption>
       </screenshot>
       <screenshot>
-        <image>http://217.18.90.81:2401/screenshots/desktop_call.webp</image>
+        <image>https://larpgram.ir/screenshots/desktop_call.webp</image>
         <caption>Voice and video calls</caption>
       </screenshot>
     </screenshots>

@@ -102,9 +102,9 @@ bool SwapElevated(
 #endif // Q_OS_WIN
 
 constexpr auto kDefaultFeedUrl = "https://api.github.com/repos/d0-pamine/"
-	"LarpGram-desktop-client/releases/latest";
+	"LarpGram/releases/latest";
 constexpr auto kReleasePageUrl = "https://github.com/d0-pamine/"
-	"LarpGram-desktop-client/releases/latest";
+	"LarpGram/releases/latest";
 // owpg: where both our .deb and our .rpm install the binary.
 constexpr auto kPackagedPath = "/usr/bin/LarpGram";
 #ifdef Q_OS_MAC

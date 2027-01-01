@@ -118,7 +118,7 @@ mkdir -p "$DOC_DIR"
 cat > "$DOC_DIR/copyright" <<'EOF_COPYRIGHT'
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: LarpGram Desktop
-Source: https://github.com/d0-pamine/LarpGram-desktop-client
+Source: https://github.com/d0-pamine/LarpGram
 
 Files: *
 Copyright: Telegram Desktop authors, LarpGram contributors
@@ -141,7 +141,7 @@ Recommends: $DEB_RECOMMENDS
 Installed-Size: $INSTALLED_SIZE
 Maintainer: LarpGram <noreply@example.com>
 Description: LarpGram Desktop - open messenger for your own server
- Open-source, Telegram-compatible messenger. Use your own server, a public
+ Free, Telegram-compatible messenger. Use your own server, a public
  one or your Telegram account.
  .
  Portable build - Qt and WebRTC are bundled; GTK 3 and the X11/EGL client

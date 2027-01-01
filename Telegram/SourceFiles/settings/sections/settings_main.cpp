@@ -661,7 +661,7 @@ void BuildHelpSection(SectionBuilder &builder) {
 		.icon = { &st::menuIconGithub },
 		.onClick = [] {
 			UrlClickHandler::Open(
-				u"https://github.com/ImSoheilPx/operagram-server"_q);
+				u"https://github.com/d0-pamine/LarpGram"_q);
 		},
 		.keywords = { u"github"_q, u"source"_q, u"project"_q },
 	});

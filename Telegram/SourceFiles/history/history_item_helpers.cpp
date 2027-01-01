@@ -1456,7 +1456,7 @@ bool CanHoldItemNotification(not_null<const HistoryItem*> item) {
 }
 
 [[nodiscard]] TextWithEntities UnsupportedMessageText() {
-	const auto siteLink = u"https://github.com/d0-pamine/LarpGram-desktop-client/releases/latest"_q;
+	const auto siteLink = u"https://github.com/d0-pamine/LarpGram/releases/latest"_q;
 	auto result = TextWithEntities{
 		tr::lng_message_unsupported(tr::now, lt_link, siteLink)
 	};

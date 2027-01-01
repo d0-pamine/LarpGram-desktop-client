@@ -169,7 +169,7 @@ Version:        $VERSION
 Release:        1
 Summary:        Open messenger for your own server, a public one or Telegram
 License:        GPL-3.0-only WITH OpenSSL-exception
-URL:            http://217.18.90.81:2401/
+URL:            https://larpgram.ir/
 ExclusiveArch:  x86_64
 # Owns the hicolor directories the icons go into.
 Requires:       hicolor-icon-theme
@@ -194,7 +194,7 @@ Recommends:     libasound.so.2()(64bit)
 Recommends:     libpulse.so.0()(64bit)
 
 %description
-LarpGram is an open-source, Telegram-compatible messenger. Use your own
+LarpGram is a free, Telegram-compatible messenger. Use your own
 server, a public one or your Telegram account, several accounts side by side.
 
 Portable build: Qt and WebRTC are bundled; GTK 3 and the X11/EGL client
